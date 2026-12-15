@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fleurs-en_us",
+    "language": "en",
+    "path": "fleurs-en_us.wav",
+    "transcript": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+    "source_url": "https://huggingface.co/datasets/google/fleurs/resolve/b4a42ed06e12025c42f3b4eff6338ace2fe2447a/data/en_us/audio/test.tar.gz",
+    "member": "test/1003119935936341070.wav",
+    "license": "CC-BY-4.0",
+    "attribution": "Google FLEURS (Conneau et al., 2022)",
+    "revision": "b4a42ed06e12025c42f3b4eff6338ace2fe2447a",
+    "sha256": "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012"
+  },
+  {
+    "id": "fleurs-hi_in",
+    "language": "hi",
+    "path": "fleurs-hi_in.wav",
+    "transcript": "कुछ अणुओं में अस्थिर केंद्रक होता है, जिसका मतलब यह है कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है,",
+    "source_url": "https://huggingface.co/datasets/google/fleurs/resolve/b4a42ed06e12025c42f3b4eff6338ace2fe2447a/data/hi_in/audio/test.tar.gz",
+    "member": "test/10011266027513218401.wav",
+    "license": "CC-BY-4.0",
+    "attribution": "Google FLEURS (Conneau et al., 2022)",
+    "revision": "b4a42ed06e12025c42f3b4eff6338ace2fe2447a",
+    "sha256": "217f3abbd8e9cd3767d6e8b87d49fbf82421fc920a103de026b4586d7e644dc5"
+  },
+  {
+    "id": "fleurs-te_in",
+    "language": "te",
+    "path": "fleurs-te_in.wav",
+    "transcript": "చిన్న ద్వీపాలలో చాలా వరకు స్వతంత్ర దేశాలు, లేదా ఫ్రాన్స్ తో సంబంధం కలిగి ఉన్నాయి, ఇంకా వీటిని  లగ్జరీ బీచ్ రిసార్ట్ స్ అని పిలుస్తారు.",
+    "source_url": "https://huggingface.co/datasets/google/fleurs/resolve/b4a42ed06e12025c42f3b4eff6338ace2fe2447a/data/te_in/audio/test.tar.gz",
+    "member": "test/10054709042905280078.wav",
+    "license": "CC-BY-4.0",
+    "attribution": "Google FLEURS (Conneau et al., 2022)",
+    "revision": "b4a42ed06e12025c42f3b4eff6338ace2fe2447a",
+    "sha256": "bd35d16f1293f8d8133436d9b387ddad2a8ff31abbb272ab58513af291561f84"
+  }
+]

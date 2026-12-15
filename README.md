@@ -3,7 +3,8 @@
 A standalone, CPU-only interruption detector for self-hosted LiveKit Agents. It implements
 the SDK's adaptive interruption stream protocol without LiveKit Cloud credentials or a
 network inference service. Milestone 1 supplies the integration and a replaceable
-**duration/energy heuristic**, not a trained multilingual classifier.
+**duration/energy heuristic**. Milestone 2 adds a bundled Hindi/Telugu/English telephony
+eval set and replay harness. This is not a trained multilingual classifier.
 
 Self-hosted SIP users report short Hindi and Telugu acknowledgments cutting off agents
 under VAD-only interruption ([#6033](https://github.com/livekit/agents/issues/6033)).
@@ -103,8 +104,29 @@ session even for a local stream; it makes no requests and is closed with the str
 
 The heuristic cannot distinguish words or languages. Long backchannels can interrupt;
 short or quiet real barge-ins can be missed, and energetic prefix audio can affect scores.
-The eval corpus, replay benchmark, multilingual ONNX model, SIP agent and release are
-later milestones and are not included in this pass.
+The multilingual ONNX model, SIP agent and release are later milestones. The current
+benchmark measures the placeholder honestly; it does not establish deployment accuracy.
+
+## Telephony evaluation
+
+```sh
+uv run python -m backchannel_eval run --detector heuristic
+uv run python -m backchannel_eval build --output /tmp/backchannel-eval --seed 6033
+```
+
+The first command prints per-language false-interruption rates, missed-interruption rates,
+and median/p95 detection delay for VAD-duration, VAD-with-word-gate, phrase-list, and
+the actual heuristic stream. It replays 24 bundled clips in real time, taking about one
+minute, without credentials or downloads. The clips mix licensed Google FLEURS speech
+and original TTS utterances with agent leakage, then apply 8 kHz resampling, G.711 mu-law,
+and seeded packet loss. The builder reproduces them offline from checked source WAVs.
+
+This is a small, scripted fixture set. VAD/STT gate baselines use annotated boundaries and
+oracle final transcripts, not live recognition models. The heuristic misses many true
+interruptions; low false-interruption rates alone are not evidence of a better detector.
+See [the evaluation guide](eval/README.md) for data licensing, label assumptions, baseline
+settings, metric definitions, custom detector factories, replay details and demo steps.
+[The recorded run](eval/results.json) includes per-clip predictions and the manifest hash.
 
 ## Development and demo
 
@@ -112,12 +134,14 @@ later milestones and are not included in this pass.
 uv run pytest
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy livekit tests examples
+uv run mypy livekit backchannel_eval tools tests examples
 ```
 
 Tests block outbound socket connections and HTTP requests, clear provider credentials,
 and drive real SDK frames/sentinels. They cover interruption, backchannel, agent-ended
 metrics, prefix processing, live tuning, worker errors, cancellation and stale results.
-Run the console command above to demonstrate the same event contract without services.
+The eval tests additionally rebuild the corpus, validate telephony processing, and replay
+a multilingual fixture subset. CI runs the hermetic suite on Python 3.10 through 3.13.
+Run the console command above to demonstrate the event contract without services.
 
 MIT licensed. This is an independent plugin, not an official LiveKit release.
