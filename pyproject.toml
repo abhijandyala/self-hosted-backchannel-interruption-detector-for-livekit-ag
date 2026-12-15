@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "livekit-plugins-backchannel"
+version = "0.1.0"
+description = "Local interruption detection for self-hosted LiveKit Agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10,<3.14"
+dependencies = ["livekit-agents>=1.9.3,<1.9.4", "numpy>=1.26", "aiohttp~=3.10"]
+
+[dependency-groups]
+dev = ["mypy", "ruff", "pytest>=8", "pytest-asyncio>=0.25.3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["livekit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "RUF006", "RUF018"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["livekit"]
+
+[tool.mypy]
+strict = true
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["unit: hermetic tests without credentials or network"]
