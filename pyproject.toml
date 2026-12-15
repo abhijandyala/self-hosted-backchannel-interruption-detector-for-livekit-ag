@@ -9,10 +9,22 @@ description = "Local interruption detection for self-hosted LiveKit Agents"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10,<3.14"
-dependencies = ["livekit-agents>=1.9.3,<1.9.4", "numpy>=1.26", "aiohttp~=3.10"]
+dependencies = [
+    "livekit-agents>=1.9.3,<1.9.4",
+    "numpy>=1.26",
+    "aiohttp~=3.10",
+    "onnxruntime==1.23.2",
+]
 
 [dependency-groups]
 dev = ["mypy", "ruff", "pytest>=8", "pytest-asyncio>=0.25.3"]
+train = [
+    "espeakng-loader==0.2.4",
+    "huggingface-hub==0.36.0",
+    "onnx==1.17.0",
+    "safetensors==0.5.3",
+    "torch==2.7.1",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["livekit", "backchannel_eval"]
@@ -39,3 +51,16 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 markers = ["unit: hermetic tests without credentials or network"]
+
+[tool.hatch.build]
+exclude = ["backchannel_eval/data/clips/**"]
+
+# Training dependencies are optional. Running mypy with --group train additionally
+# checks their installed type information; runtime and eval always use strict mode.
+[[tool.mypy.overrides]]
+module = ["torch.*", "safetensors.*", "huggingface_hub.*", "espeakng_loader"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tools.train_classifier"]
+disallow_subclassing_any = false

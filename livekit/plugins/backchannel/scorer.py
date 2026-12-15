@@ -51,3 +51,49 @@ class DurationEnergyScorer:
             elif (end + 1 - start) * 0.025 >= self.min_speech_duration:
                 scores[start : end + 1] = 0.9
         return scores
+
+
+class OnnxScorer:
+    """Frozen multilingual Whisper-tiny encoder and a trained interruption head.
+
+    Experimental weakly supervised window classifier. It has no transcript input.
+    The window probability is assigned to energetic 25 ms frames, like the heuristic's
+    retroactive scoring. Training and data limitations are recorded in the model card.
+    CPU sessions use one inference thread and support concurrent read-only calls.
+    """
+
+    def __init__(self) -> None:
+        import hashlib
+        import json
+
+        import onnxruntime as ort  # type: ignore[import-untyped]
+
+        from .features import MODELS
+
+        card = json.loads((MODELS / "provenance.json").read_text())
+        model = MODELS / "classifier.onnx"
+        if hashlib.sha256(model.read_bytes()).hexdigest() != card["model_sha256"]:
+            raise ValueError("classifier checksum mismatch")
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+        self._session = ort.InferenceSession(
+            str(model), sess_options=options, providers=["CPUExecutionProvider"]
+        )
+
+    def score(self, audio: npt.NDArray[np.int16], *, sample_rate: int) -> npt.NDArray[np.float32]:
+        """Score up to three seconds of 16 kHz PCM, entirely on CPU."""
+        from .features import log_mel
+
+        if sample_rate != 16000 or audio.ndim != 1 or audio.dtype != np.int16:
+            raise ValueError("OnnxScorer requires mono int16 PCM at 16 kHz")
+        if len(audio) > 48000:
+            raise ValueError("OnnxScorer accepts at most three seconds")
+        count = len(audio) // 400
+        if count == 0:
+            return np.empty(0, dtype=np.float32)
+        mel = log_mel(audio)
+        probability = float(self._session.run(["probability"], {"mel": mel})[0].item())
+        frames = audio[: count * 400].reshape(count, 400).astype(np.float32) / 32768
+        active = np.sqrt(np.mean(frames**2, axis=1)) >= 0.02
+        return np.where(active, probability, 0).astype(np.float32)

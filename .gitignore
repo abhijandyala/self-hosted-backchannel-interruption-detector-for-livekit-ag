@@ -5,3 +5,5 @@ __pycache__/
 .ruff_cache/
 dist/
 *.egg-info/
+backchannel_eval/data/clips/
+eval/generated/

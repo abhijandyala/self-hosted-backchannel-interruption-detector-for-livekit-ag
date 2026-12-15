@@ -31,6 +31,8 @@ class Clip(BaseModel):
     sources: list[str] = Field(min_length=1)
     license: Literal["CC0-1.0", "CC-BY-4.0"]
     seed: int
+    split: Literal["legacy", "train", "dev", "test"] = "legacy"
+    kind: Literal["synthetic", "natural-read"] = "synthetic"
     packet_loss: float = Field(ge=0, le=1, allow_inf_nan=False)
 
     @model_validator(mode="after")
@@ -80,6 +82,8 @@ class Source(BaseModel):
     label: Literal["backchannel", "interruption", "agent"] = "interruption"
     license: Literal["CC0-1.0", "CC-BY-4.0"]
     sha256: str
+    split: Literal["train", "dev", "test"] = "train"
+    kind: Literal["synthetic", "natural-read"] = "synthetic"
 
 
 def _trimmed_source(source: Source, root: Path) -> PCM:
@@ -91,7 +95,10 @@ def _trimmed_source(source: Source, root: Path) -> PCM:
     # Remove leading/trailing silence using a fixed 10 ms RMS threshold, not a learned VAD.
     size = len(audio) // 160 * 160
     rms = np.sqrt(np.mean((audio[:size].reshape(-1, 160).astype(np.float64) / 32768) ** 2, 1))
-    active = np.flatnonzero(rms >= 0.006)
+    # FLEURS includes very quiet recordings. A relative threshold preserves their
+    # speech instead of rejecting a valid source before peak normalization.
+    cutoff = min(0.006, float(rms.max()) * 0.1) if source.kind == "natural-read" else 0.006
+    active = np.flatnonzero(rms >= max(cutoff, 1 / 32768))
     if not len(active):
         raise ValueError(f"silent source: {source.id}")
     audio = audio[active[0] * 160 : (active[-1] + 1) * 160]
@@ -101,23 +108,37 @@ def _trimmed_source(source: Source, root: Path) -> PCM:
     return result
 
 
-def build(output: Path, *, source_root: Path = DATA / "sources", seed: int = DEFAULT_SEED) -> Path:
+def build(
+    output: Path,
+    *,
+    source_root: Path = DATA / "sources",
+    seed: int = DEFAULT_SEED,
+    split: Literal["legacy", "train", "dev", "test"] = "legacy",
+) -> Path:
     """Build all fixtures offline from checked sources using a pinned PCG64 seed.
 
     Source annotations assume a listener acknowledging an informational monologue,
     or deliberately taking the floor. Natural FLEURS sentences are continuation
     barge-ins, not recordings of spontaneous conversational intent.
     """
+    filenames = (
+        ("tts.json", "fleurs.json")
+        if split == "legacy"
+        else ("tts.json", "voices.json", "natural.json")
+    )
     sources = [
         Source.model_validate(row)
-        for filename in ("tts.json", "fleurs.json")
+        for filename in filenames
         for row in json.loads((source_root / filename).read_text())
     ]
     agent = next(source for source in sources if source.id == "agent")
     agent_audio = _trimmed_source(agent, source_root)
     output.mkdir(parents=True, exist_ok=True)
     records: list[Clip] = []
-    for index, source in enumerate(s for s in sources if s.label != "agent"):
+    selected = [
+        s for s in sources if s.label != "agent" and (split == "legacy" or s.split == split)
+    ]
+    for index, source in enumerate(selected):
         user = _trimmed_source(source, source_root)
         onset = 6400  # 400 ms of agent-only prefix
         # Final-only oracle transcript arrives 100 ms after speech end.
@@ -144,6 +165,8 @@ def build(output: Path, *, source_root: Path = DATA / "sources", seed: int = DEF
                 license=source.license,
                 seed=clip_seed,
                 packet_loss=0.02,
+                split=split,
+                kind=source.kind,
             )
         )
     manifest = output / "manifest.jsonl"

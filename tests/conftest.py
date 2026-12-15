@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import os
+import shutil
 import socket
+from collections.abc import Iterator
 
 import aiohttp
 import pytest
@@ -22,3 +24,15 @@ def offline(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket.socket, "connect_ex", forbidden)
     monkeypatch.setattr(aiohttp.ClientSession, "_request", forbidden)
     monkeypatch.setattr(aiohttp.ClientSession, "ws_connect", forbidden)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def generated_fixtures() -> Iterator[None]:
+    """Rebuild disposable legacy fixtures; only source WAVs are versioned."""
+    from backchannel_eval.dataset import DATA, build
+
+    build(DATA)
+    try:
+        yield
+    finally:
+        shutil.rmtree(DATA / "clips", ignore_errors=True)

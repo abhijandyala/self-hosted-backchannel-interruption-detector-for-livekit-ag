@@ -9,6 +9,7 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -18,9 +19,9 @@ from backchannel_eval.audio import write_wav
 ROOT = Path(__file__).resolve().parents[1] / "backchannel_eval/data/sources"
 
 
-def main() -> None:
+def main(*, expanded: bool = False) -> None:
     """Render fixed utterances through eSpeak NG's synchronous retrieval API."""
-    import espeakng_loader  # type: ignore[import-not-found]
+    import espeakng_loader
 
     lib = espeakng_loader.load_library()
     lib.espeak_Initialize.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int]
@@ -35,7 +36,10 @@ def main() -> None:
         ctypes.c_void_p,
         ctypes.c_void_p,
     ]
-    rate = lib.espeak_Initialize(2, 0, espeakng_loader.get_data_path().encode(), 0)
+    # eSpeak's native path buffer cannot hold long workspace paths on macOS.
+    data_link = Path(tempfile.mkdtemp(prefix="bc-espeak-")) / "data"
+    data_link.symlink_to(espeakng_loader.get_data_path(), target_is_directory=True)
+    rate = lib.espeak_Initialize(2, 0, str(data_link).encode(), 0)
     if rate <= 0:
         raise RuntimeError("eSpeak initialization failed")
     callback_type = ctypes.CFUNCTYPE(
@@ -76,6 +80,29 @@ def main() -> None:
             "agent",
         )
     )
+    if expanded:
+        expanded_records: list[dict[str, object]] = []
+        for language, groups in texts.items():
+            for split, voices in (("train", ("m1", "f1")), ("dev", ("f2",)), ("test", ("m3",))):
+                for voice in voices:
+                    for label, phrases in zip(("backchannel", "interruption"), groups, strict=True):
+                        for index, text in enumerate(phrases):
+                            identifier = f"voice-{language}-{split}-{voice}-{label}-{index}"
+                            record = render(
+                                lib,
+                                chunks,
+                                rate,
+                                language,
+                                text,
+                                identifier,
+                                label,
+                                voice=f"{language}+{voice}",
+                            )
+                            record.update(split=split, kind="synthetic", voice=voice)
+                            expanded_records.append(record)
+        (ROOT / "voices.json").write_text(
+            json.dumps(expanded_records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
     lib.espeak_Terminate()
     (ROOT / "tts.json").write_text(
         json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -90,9 +117,11 @@ def render(
     text: str,
     identifier: str,
     label: str,
+    *,
+    voice: str | None = None,
 ) -> dict[str, object]:
     """Synthesize one labeled source and record its content hash."""
-    if lib.espeak_SetVoiceByName(language.encode()) != 0:
+    if lib.espeak_SetVoiceByName((voice or language).encode()) != 0:
         raise RuntimeError(f"missing voice: {language}")
     lib.espeak_SetParameter(1, 170, 0)  # words per minute
     chunks.clear()

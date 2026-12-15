@@ -2,7 +2,7 @@
 
 from .compat import Installation, install
 from .detector import LocalInterruptionDetector, LocalInterruptionStream
-from .scorer import DurationEnergyScorer, Scorer
+from .scorer import DurationEnergyScorer, OnnxScorer, Scorer
 
 __all__ = [
     "DurationEnergyScorer",
@@ -10,5 +10,6 @@ __all__ = [
     "LocalInterruptionDetector",
     "LocalInterruptionStream",
     "Scorer",
+    "OnnxScorer",
     "install",
 ]

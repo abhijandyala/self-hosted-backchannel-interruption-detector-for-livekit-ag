@@ -1,7 +1,23 @@
 {
-  "schema_version": 1,
-  "manifest_sha256": "7325322585796bba5f2cea1913eab86588c12389c6ce7900591dabd57348d91c",
-  "detector": "heuristic",
+  "schema_version": 2,
+  "split": [
+    "test"
+  ],
+  "limitations": "Natural read-speech interruptions; synthetic acknowledgments. Oracle STT baselines. No conversational accuracy claim.",
+  "machine": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "processor": "arm64",
+    "python": "3.12.13"
+  },
+  "scoring_latency": {
+    "calls": 82,
+    "p50_wall_ms": 3.6818960033997428,
+    "p95_wall_ms": 5.7244920019002175,
+    "p95_thread_cpu_ms": 5.075380949999999,
+    "includes": "feature extraction and inference, one ONNX intra/inter-op thread, variable windows up to 3s"
+  },
+  "manifest_sha256": "7c891ca613f90e72e5b7704d6408a0b8d1099299e2b1b31756d707254d08fcc2",
+  "detector": "onnx",
   "baseline_options": {
     "min_interruption_duration": 0.5,
     "min_interruption_words": 2,
@@ -14,11 +30,11 @@
       "detector": "vad",
       "language": "en",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 1,
       "missed_interruptions": 2,
       "false_interruption_rate": 0.25,
-      "missed_interruption_rate": 0.5,
+      "missed_interruption_rate": 0.18181818181818182,
       "median_delay_ms": 500.0,
       "p95_delay_ms": 500.0
     },
@@ -26,11 +42,11 @@
       "detector": "vad",
       "language": "hi",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 1,
       "missed_interruptions": 2,
       "false_interruption_rate": 0.25,
-      "missed_interruption_rate": 0.5,
+      "missed_interruption_rate": 0.18181818181818182,
       "median_delay_ms": 500.0,
       "p95_delay_ms": 500.0
     },
@@ -38,11 +54,11 @@
       "detector": "vad",
       "language": "te",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 1,
       "missed_interruptions": 1,
       "false_interruption_rate": 0.25,
-      "missed_interruption_rate": 0.25,
+      "missed_interruption_rate": 0.09090909090909091,
       "median_delay_ms": 500.0,
       "p95_delay_ms": 500.0
     },
@@ -50,279 +66,450 @@
       "detector": "vad-words",
       "language": "en",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 1,
       "missed_interruptions": 2,
       "false_interruption_rate": 0.25,
-      "missed_interruption_rate": 0.5,
-      "median_delay_ms": 4555.0,
-      "p95_delay_ms": 7232.499999999999
+      "missed_interruption_rate": 0.18181818181818182,
+      "median_delay_ms": 7660.0,
+      "p95_delay_ms": 10989.999999999998
     },
     {
       "detector": "vad-words",
       "language": "hi",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 1,
       "missed_interruptions": 2,
       "false_interruption_rate": 0.25,
-      "missed_interruption_rate": 0.5,
-      "median_delay_ms": 4599.999999999999,
-      "p95_delay_ms": 7758.999999999999
+      "missed_interruption_rate": 0.18181818181818182,
+      "median_delay_ms": 10719.999999999998,
+      "p95_delay_ms": 15704.000000000002
     },
     {
       "detector": "vad-words",
       "language": "te",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 1,
       "missed_interruptions": 2,
       "false_interruption_rate": 0.25,
-      "missed_interruption_rate": 0.5,
-      "median_delay_ms": 4070.0,
-      "p95_delay_ms": 6833.0
+      "missed_interruption_rate": 0.18181818181818182,
+      "median_delay_ms": 6469.999999999999,
+      "p95_delay_ms": 12543.999999999996
     },
     {
       "detector": "phrase-list",
       "language": "en",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 0,
       "missed_interruptions": 0,
       "false_interruption_rate": 0.0,
       "missed_interruption_rate": 0.0,
-      "median_delay_ms": 1025.0,
-      "p95_delay_ms": 6637.499999999997
+      "median_delay_ms": 4810.0,
+      "p95_delay_ms": 10905.0
     },
     {
       "detector": "phrase-list",
       "language": "hi",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 0,
       "missed_interruptions": 0,
       "false_interruption_rate": 0.0,
       "missed_interruption_rate": 0.0,
-      "median_delay_ms": 779.9999999999999,
-      "p95_delay_ms": 7056.999999999996
+      "median_delay_ms": 8109.999999999999,
+      "p95_delay_ms": 15550.000000000002
     },
     {
       "detector": "phrase-list",
       "language": "te",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 0,
       "missed_interruptions": 0,
       "false_interruption_rate": 0.0,
       "missed_interruption_rate": 0.0,
-      "median_delay_ms": 840.0,
-      "p95_delay_ms": 6218.999999999998
+      "median_delay_ms": 5930.0,
+      "p95_delay_ms": 12099.999999999998
     },
     {
-      "detector": "heuristic",
+      "detector": "onnx",
       "language": "en",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 0,
-      "missed_interruptions": 3,
+      "missed_interruptions": 0,
       "false_interruption_rate": 0.0,
-      "missed_interruption_rate": 0.75,
-      "median_delay_ms": 4002.9826670011967,
-      "p95_delay_ms": 4002.9826670011967
+      "missed_interruption_rate": 0.0,
+      "median_delay_ms": 206.1194579961011,
+      "p95_delay_ms": 407.70741699961945
     },
     {
-      "detector": "heuristic",
+      "detector": "onnx",
       "language": "hi",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 0,
-      "missed_interruptions": 3,
+      "missed_interruptions": 0,
       "false_interruption_rate": 0.0,
-      "missed_interruption_rate": 0.75,
-      "median_delay_ms": 3400.7488749935874,
-      "p95_delay_ms": 3400.7488749935874
+      "missed_interruption_rate": 0.0,
+      "median_delay_ms": 205.77641700365345,
+      "p95_delay_ms": 307.27356300267274
     },
     {
-      "detector": "heuristic",
+      "detector": "onnx",
       "language": "te",
       "backchannels": 4,
-      "interruptions": 4,
+      "interruptions": 11,
       "false_interruptions": 0,
-      "missed_interruptions": 3,
+      "missed_interruptions": 0,
       "false_interruption_rate": 0.0,
-      "missed_interruption_rate": 0.75,
-      "median_delay_ms": 703.0222920016968,
-      "p95_delay_ms": 703.0222920016968
+      "missed_interruption_rate": 0.0,
+      "median_delay_ms": 205.86529099964534,
+      "p95_delay_ms": 305.1848749979399
     }
   ],
   "predictions": [
     {
-      "clip": "clips/tts-en-backchannel-0.wav",
+      "clip": "clips/voice-en-test-m3-backchannel-0.wav",
       "language": "en",
       "label": "backchannel",
       "is_interruption": false,
       "delay_seconds": null
     },
     {
-      "clip": "clips/tts-en-backchannel-1.wav",
+      "clip": "clips/voice-en-test-m3-backchannel-1.wav",
       "language": "en",
       "label": "backchannel",
       "is_interruption": false,
       "delay_seconds": null
     },
     {
-      "clip": "clips/tts-en-backchannel-2.wav",
+      "clip": "clips/voice-en-test-m3-backchannel-2.wav",
       "language": "en",
       "label": "backchannel",
       "is_interruption": false,
       "delay_seconds": null
     },
     {
-      "clip": "clips/tts-en-backchannel-3.wav",
+      "clip": "clips/voice-en-test-m3-backchannel-3.wav",
       "language": "en",
       "label": "backchannel",
       "is_interruption": false,
       "delay_seconds": null
     },
     {
-      "clip": "clips/tts-en-interruption-0.wav",
-      "language": "en",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-en-interruption-1.wav",
-      "language": "en",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-en-interruption-2.wav",
-      "language": "en",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-backchannel-0.wav",
-      "language": "hi",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-backchannel-1.wav",
-      "language": "hi",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-backchannel-2.wav",
-      "language": "hi",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-backchannel-3.wav",
-      "language": "hi",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-interruption-0.wav",
-      "language": "hi",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-interruption-1.wav",
-      "language": "hi",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-hi-interruption-2.wav",
-      "language": "hi",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-backchannel-0.wav",
-      "language": "te",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-backchannel-1.wav",
-      "language": "te",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-backchannel-2.wav",
-      "language": "te",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-backchannel-3.wav",
-      "language": "te",
-      "label": "backchannel",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-interruption-0.wav",
-      "language": "te",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-interruption-1.wav",
-      "language": "te",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/tts-te-interruption-2.wav",
-      "language": "te",
-      "label": "interruption",
-      "is_interruption": false,
-      "delay_seconds": null
-    },
-    {
-      "clip": "clips/fleurs-en_us.wav",
+      "clip": "clips/voice-en-test-m3-interruption-0.wav",
       "language": "en",
       "label": "interruption",
       "is_interruption": true,
-      "delay_seconds": 4.002982667001197
+      "delay_seconds": 0.20619141699862664
     },
     {
-      "clip": "clips/fleurs-hi_in.wav",
+      "clip": "clips/voice-en-test-m3-interruption-1.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20547995899833038
+    },
+    {
+      "clip": "clips/voice-en-test-m3-interruption-2.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20552366699994307
+    },
+    {
+      "clip": "clips/voice-hi-test-m3-backchannel-0.wav",
+      "language": "hi",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-hi-test-m3-backchannel-1.wav",
+      "language": "hi",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-hi-test-m3-backchannel-2.wav",
+      "language": "hi",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-hi-test-m3-backchannel-3.wav",
+      "language": "hi",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-hi-test-m3-interruption-0.wav",
       "language": "hi",
       "label": "interruption",
       "is_interruption": true,
-      "delay_seconds": 3.4007488749935875
+      "delay_seconds": 0.20577641700365346
     },
     {
-      "clip": "clips/fleurs-te_in.wav",
+      "clip": "clips/voice-hi-test-m3-interruption-1.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20589162499672964
+    },
+    {
+      "clip": "clips/voice-hi-test-m3-interruption-2.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.2042036660001031
+    },
+    {
+      "clip": "clips/voice-te-test-m3-backchannel-0.wav",
+      "language": "te",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-te-test-m3-backchannel-1.wav",
+      "language": "te",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-te-test-m3-backchannel-2.wav",
+      "language": "te",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-te-test-m3-backchannel-3.wav",
+      "language": "te",
+      "label": "backchannel",
+      "is_interruption": false,
+      "delay_seconds": null
+    },
+    {
+      "clip": "clips/voice-te-test-m3-interruption-0.wav",
       "language": "te",
       "label": "interruption",
       "is_interruption": true,
-      "delay_seconds": 0.7030222920016967
+      "delay_seconds": 0.20596545800217425
+    },
+    {
+      "clip": "clips/voice-te-test-m3-interruption-1.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.2054515829964657
+    },
+    {
+      "clip": "clips/voice-te-test-m3-interruption-2.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20531400000036226
+    },
+    {
+      "clip": "clips/natural-en-test-00.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20551575000135924
+    },
+    {
+      "clip": "clips/natural-en-test-01.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20535045900178373
+    },
+    {
+      "clip": "clips/natural-en-test-02.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.3084536670008674
+    },
+    {
+      "clip": "clips/natural-en-test-03.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20551787500298813
+    },
+    {
+      "clip": "clips/natural-en-test-04.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20619820799911392
+    },
+    {
+      "clip": "clips/natural-en-test-05.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.2061194579961011
+    },
+    {
+      "clip": "clips/natural-en-test-06.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.5069611669983715
+    },
+    {
+      "clip": "clips/natural-en-test-07.wav",
+      "language": "en",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.3063528330036206
+    },
+    {
+      "clip": "clips/natural-hi-test-00.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20519399999611776
+    },
+    {
+      "clip": "clips/natural-hi-test-01.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.2070480840062373
+    },
+    {
+      "clip": "clips/natural-hi-test-02.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.2066071249952074
+    },
+    {
+      "clip": "clips/natural-hi-test-03.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20446229199442312
+    },
+    {
+      "clip": "clips/natural-hi-test-04.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.40749904199910814
+    },
+    {
+      "clip": "clips/natural-hi-test-05.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20601025000505613
+    },
+    {
+      "clip": "clips/natural-hi-test-06.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20554075000254668
+    },
+    {
+      "clip": "clips/natural-hi-test-07.wav",
+      "language": "hi",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20410425000009125
+    },
+    {
+      "clip": "clips/natural-te-test-00.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.3060546669963514
+    },
+    {
+      "clip": "clips/natural-te-test-01.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20586529099964535
+    },
+    {
+      "clip": "clips/natural-te-test-02.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.2062206659989897
+    },
+    {
+      "clip": "clips/natural-te-test-03.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20563966599875128
+    },
+    {
+      "clip": "clips/natural-te-test-04.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20636570800124898
+    },
+    {
+      "clip": "clips/natural-te-test-05.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.30431508299952836
+    },
+    {
+      "clip": "clips/natural-te-test-06.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20440258300513958
+    },
+    {
+      "clip": "clips/natural-te-test-07.wav",
+      "language": "te",
+      "label": "interruption",
+      "is_interruption": true,
+      "delay_seconds": 0.20546820799936538
     }
-  ]
+  ],
+  "full_window_latency": {
+    "calls": 100,
+    "warmup_calls": 10,
+    "audio_seconds": 3,
+    "input": "seed=6033 uniform int16 noise; independent of labels and early verdicts",
+    "p50_wall_ms": 14.170499998726882,
+    "p95_wall_ms": 15.612918397891917,
+    "p95_thread_cpu_ms": 14.526152400000147,
+    "machine": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.12.13",
+    "includes": "NumPy features and ONNX inference; CPU provider, one intra/inter-op thread"
+  },
+  "detector_metadata": {
+    "livekit_agents": "1.9.3",
+    "onnxruntime": "1.23.2",
+    "numpy": "2.5.5",
+    "threshold": 0.5,
+    "min_interruption_duration": 0.05,
+    "max_audio_duration": 3.0,
+    "audio_prefix_duration": 1.0,
+    "detection_interval": 0.1,
+    "model_sha256": "3135f457725f6c19a5e40d56ace5627fc7353c06b89a15611d6212aaf4732629",
+    "provenance_sha256": "f1fae5849f1d2bdf0bec1d7284f28d964e9fb9d74428e08bda6f2bfa0aaec995"
+  }
 }
