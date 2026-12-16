@@ -31,6 +31,14 @@ def test_features_shape_finite_and_silence() -> None:
         assert np.all(features == -1.5)
 
 
+@pytest.mark.parametrize("level", [-1, 1])
+def test_quiet_features_respect_silence_floor(level: int) -> None:
+    features = log_mel(np.full(1600, level, dtype=np.int16))
+    assert np.all(features >= -1.5)
+    assert np.any(features == -1.5)
+    assert np.any(features > -1.5)
+
+
 def test_cpu_inference_contract_and_concurrent_read_only_calls(scorer: OnnxScorer) -> None:
     assert scorer._session.get_providers() == ["CPUExecutionProvider"]
     audio, rate = read_wav(DATA / "sources/tts-en-interruption-2.wav")

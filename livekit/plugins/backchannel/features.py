@@ -25,6 +25,7 @@ def log_mel(audio: npt.NDArray[np.int16]) -> npt.NDArray[np.float32]:
     power = np.abs(np.fft.rfft(frames * window, axis=1)) ** 2
     with np.load(MODELS / "mel_filters.npz") as filters:
         mel = filters["mel_80"] @ power.T
-    logs = np.log10(np.maximum(mel, 1e-10))
+    # Float32 log10 can round the silence floor below -10 on some platforms.
+    logs = np.log10(np.maximum(mel, 1e-10), dtype=np.float64)
     logs = np.maximum(logs, logs.max() - 8)
     return np.asarray((logs + 4) / 4, dtype=np.float32)[None]
